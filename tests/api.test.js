@@ -63,6 +63,18 @@ test('GET /api/persons returns the list of people', async context => {
   assert.deepEqual(await response.json(), people)
 })
 
+test('GET /api/persons forwards database errors to the error handler', async context => {
+  const app = await startApp(createPersonModel({
+    find: async () => {
+      throw new Error('database unavailable')
+    },
+  }), context)
+
+  const response = await fetch(`${app}/api/persons`)
+
+  assert.equal(response.status, 500)
+})
+
 test('GET /api/persons/:id returns a person and handles malformed IDs', async context => {
   const person = { id: 'person-1', name: 'Ada Lovelace', number: '040-12345678' }
   const app = await startApp(createPersonModel({

@@ -58,6 +58,7 @@ test('filters the phonebook by name', async ({ page }) => {
 
 test('updates the number when confirming a duplicate name', async ({ page }) => {
   await addPerson(page, personName, '040-12345678')
+  await expect(personRow(page, personName)).toContainText('040-12345678')
 
   const dialogPromise = page.waitForEvent('dialog')
   await fillPersonForm(page, personName, '050-87654321')
@@ -73,6 +74,7 @@ test('updates the number when confirming a duplicate name', async ({ page }) => 
 
 test('keeps the existing number when cancelling a duplicate name', async ({ page }) => {
   await addPerson(page, personName, '040-12345678')
+  await expect(personRow(page, personName)).toContainText('040-12345678')
 
   const dialogPromise = page.waitForEvent('dialog')
   await fillPersonForm(page, personName, '050-87654321')
@@ -88,7 +90,7 @@ test('keeps the existing number when cancelling a duplicate name', async ({ page
 test('shows a validation error for an invalid phone number', async ({ page }) => {
   await addPerson(page, personName, 'invalid')
 
-  await expect(page.locator('.error')).toContainText('Number')
+  await expect(page.locator('.error')).toContainText(/number/i)
   await expect(personRow(page, personName)).toHaveCount(0)
 })
 

@@ -1,5 +1,7 @@
 const { defineConfig } = require('@playwright/test')
 
+require('dotenv').config()
+
 const databaseUri = process.env.E2E_TEST_DATABASE_URI
 
 if (!databaseUri) {
