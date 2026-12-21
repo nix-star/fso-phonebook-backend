@@ -3,8 +3,14 @@
 Backend Express para una aplicación de agenda telefónica. Guarda los contactos en MongoDB con Mongoose y sirve la interfaz compilada desde `dist/`.
 
 ## Repositories
-- [Phonebook Backend](https://github.com/nix-star/fso-phonebook-backend)
+
+- [Phonebook](https://github.com/nix-star/fso-phonebook-backend)
 - [Pokedex](https://github.com/nix-star/fso-pokedex)
+
+## Deployments
+
+- [Phonebook](https://fso-phonebook-backend-nm85.onrender.com/)
+- [Pokedex](https://fso-pokedex-tza7.onrender.com/)
 
 ## Requisitos
 
