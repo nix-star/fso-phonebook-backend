@@ -11,15 +11,45 @@ on:
 jobs:
   build_and_test:
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    defaults:
+      run:
+        working-directory: part3/phonebook-backend
     steps:
       - uses: actions/checkout@v6
+        with:
+          path: part3/phonebook-backend
+
+      - uses: actions/checkout@v6
+        with:
+          repository: nix-star/fullstackopen
+          path: fullstackopen
+          sparse-checkout: part2/phonebook
 
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Prepare UI source for build script
+        run: |
+          mkdir -p ../../part2
+          cp -R "$GITHUB_WORKSPACE/fullstackopen/part2/phonebook" ../../part2/phonebook
+
+      - name: Install UI dependencies
+        run: npm ci
+        working-directory: part2/phonebook
 
       - name: Check style
         run: npm run eslint
@@ -28,13 +58,15 @@ jobs:
         run: npm test
 
       - name: Build
-        run: npm run build
+        run: npm run build:ui
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Run end-to-end tests
         run: npm run test:e2e
+        env:
+          E2E_TEST_DATABASE_URI: mongodb://127.0.0.1:27017/phonebook-e2e
 
   deploy:
     needs: build_and_test
