@@ -1,6 +1,5 @@
 require('dotenv').config()
 
-//let persons = require('./persons-mock.js')
 const morgan = require('morgan')
 const express = require('express')
 
@@ -11,7 +10,6 @@ const createApp = (Person) => {
 
   app.use(express.json())
   app.use(express.static('dist'))
-  //app.use(morgan('tiny'))
   app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
   const errorHandler = (error, request, response, next) => {
